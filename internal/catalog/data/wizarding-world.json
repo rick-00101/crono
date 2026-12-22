@@ -1,0 +1,18 @@
+{"id":"wizarding-world","name":"Wizarding World","short":"Wizarding World","code":"W","color":"#9a5230","genre":"Fantasy","art":"philosophers-stone","goal":"deathly-hallows-part-2","rank":8,
+"blurb":"Eight Harry Potter films and three Fantastic Beasts prequels.",
+"tip":"First time? Watch Harry Potter first. Fantastic Beasts assumes you know the world.",
+"eras":[
+{"name":"Fantastic Beasts","titles":[
+{"id":"fantastic-beasts","title":"Fantastic Beasts and Where to Find Them","date":"2016-11-18","min":133,"set":"1926","tmdb":"movie/259316"},
+{"id":"the-crimes-of-grindelwald","title":"Fantastic Beasts: The Crimes of Grindelwald","date":"2018-11-16","min":134,"set":"1927","needs":["fantastic-beasts"],"tmdb":"movie/338952","recap":"Grindelwald was caught posing as an American official. Credence is thought to be dead."},
+{"id":"the-secrets-of-dumbledore","title":"Fantastic Beasts: The Secrets of Dumbledore","date":"2022-04-15","min":142,"set":"1930s","needs":["the-crimes-of-grindelwald"],"tmdb":"movie/338953","recap":"Queenie and Credence joined Grindelwald. A blood pact stops Dumbledore from fighting him."}]},
+{"name":"Harry Potter","titles":[
+{"id":"philosophers-stone","title":"Harry Potter and the Philosopher's Stone","date":"2001-11-16","min":152,"set":"Year 1","note":"Called the Sorcerer's Stone in the US.","tmdb":"movie/671"},
+{"id":"chamber-of-secrets","title":"Harry Potter and the Chamber of Secrets","date":"2002-11-15","min":161,"set":"Year 2","needs":["philosophers-stone"],"tmdb":"movie/672","recap":"Harry stopped Voldemort, who has no body of his own, from getting the Philosopher's Stone."},
+{"id":"prisoner-of-azkaban","title":"Harry Potter and the Prisoner of Azkaban","date":"2004-06-04","min":141,"set":"Year 3","needs":["chamber-of-secrets"],"tmdb":"movie/673","recap":"Harry destroyed Tom Riddle's enchanted diary and freed Dobby the house-elf."},
+{"id":"goblet-of-fire","title":"Harry Potter and the Goblet of Fire","date":"2005-11-18","min":157,"set":"Year 4","needs":["prisoner-of-azkaban"],"tmdb":"movie/674","recap":"Sirius Black is innocent and in hiding. Peter Pettigrew, the real traitor, escaped."},
+{"id":"order-of-the-phoenix","title":"Harry Potter and the Order of the Phoenix","date":"2007-07-11","min":138,"set":"Year 5","needs":["goblet-of-fire"],"tmdb":"movie/675","recap":"Voldemort is back in a body of his own, and Cedric Diggory is dead. The Ministry won't believe it."},
+{"id":"half-blood-prince","title":"Harry Potter and the Half-Blood Prince","date":"2009-07-15","min":153,"set":"Year 6","needs":["order-of-the-phoenix"],"tmdb":"movie/767","recap":"Sirius is dead. A prophecy says that neither Harry nor Voldemort can live while the other survives."},
+{"id":"deathly-hallows-part-1","title":"Harry Potter and the Deathly Hallows – Part 1","date":"2010-11-19","min":146,"set":"Year 7","needs":["half-blood-prince"],"tmdb":"movie/12444","recap":"Snape killed Dumbledore. Voldemort split his soul into Horcruxes, and each must be destroyed."},
+{"id":"deathly-hallows-part-2","title":"Harry Potter and the Deathly Hallows – Part 2","date":"2011-07-15","min":130,"set":"Year 7","needs":["deathly-hallows-part-1"],"tmdb":"movie/12445","recap":"The locket is destroyed, with more Horcruxes to find. Dobby is dead, and Voldemort has the Elder Wand."}]}
+]}

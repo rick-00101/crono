@@ -1,0 +1,7 @@
+{"id":"godfather","name":"The Godfather","short":"Godfather","code":"GF","color":"#8c6239","genre":"Action & crime","art":"the-godfather","goal":"","rank":16,"blurb":"Three films, one family, eighty years.","tip":"Part II cuts between Vito's youth and Michael's present on purpose, so watch it as released. Coppola also made a re-edit in story order, The Godfather Saga.",
+"eras":[
+{"name":"The Corleones","titles":[
+{"id":"the-godfather","title":"The Godfather","date":"1972-03-24","min":175,"set":"1945–55","tmdb":"movie/238"},
+{"id":"the-godfather-part-ii","title":"The Godfather Part II","date":"1974-12-20","min":202,"set":"1901–25 and 1958–59","needs":["the-godfather"],"tmdb":"movie/240","recap":"Michael took over from his father, had the rival families' leaders killed, and lied to Kay about it."},
+{"id":"the-godfather-part-iii","title":"The Godfather Part III","date":"1990-12-25","min":162,"set":"1979–97","needs":["the-godfather-part-ii"],"tmdb":"movie/242","note":"Re-edited in 2020 as The Godfather Coda.","recap":"Michael had his brother Fredo killed and has been alone since."}]}
+]}

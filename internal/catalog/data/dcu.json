@@ -1,0 +1,16 @@
+{"id":"dcu","name":"DC Universe","short":"DCU","code":"DC","color":"#0a63c9","genre":"Superheroes","art":"supergirl","goal":"man-of-tomorrow","rank":3,
+"blurb":"The reboot that began in 2024. Only a handful of titles so far, so it's easy to catch up.",
+"tip":"A fresh start after the 2013–2023 DC films. Only The Suicide Squad and most of Peacemaker season 1 carry over.",
+"eras":[
+{"name":"Before Superman","titles":[
+{"id":"clayface","title":"Clayface","date":"2026-10-23","min":108,"set":"Before Creature Commandos","note":"Horror film. Stands alone.","tmdb":"movie/1400940"},
+{"ref":"the-suicide-squad"},
+{"ref":"peacemaker-s1"},
+{"id":"creature-commandos","title":"Creature Commandos, season 1","kind":"series","date":"2024-12-05","min":175,"eps":7,"set":"Before Superman","note":"Animated. The first DCU release. Introduces Rick Flag Sr.","tmdb":"tv/219543/1"}]},
+{"name":"Gods and Monsters","titles":[
+{"id":"superman","title":"Superman","date":"2025-07-11","min":129,"set":"2025","note":"The real starting point. No homework needed.","tmdb":"movie/1061474"},
+{"id":"peacemaker-s2","title":"Peacemaker, season 2","kind":"series","date":"2025-08-21","min":330,"eps":8,"set":"After Superman","needs":["superman"],"helps":["peacemaker-s1","creature-commandos"],"note":"Its ending feeds the wider story.","tmdb":"tv/110492/2","recap":"Chris killed his abusive father and is trying to be better. Rick Flag Sr., whose son he killed, now runs A.R.G.U.S."},
+{"id":"supergirl","title":"Supergirl","date":"2026-06-26","min":108,"set":"After Superman","needs":["superman"],"note":"Kara Zor-El, after her brief scene in Superman.","tmdb":"movie/1081003","recap":"Kara turned up drunk to collect her dog, Krypto, from her cousin Superman."},
+{"id":"lanterns","title":"Lanterns, season 1","kind":"series","date":"2026-08-16","min":415,"eps":8,"set":"2016 and 2026","note":"Hal Jordan and John Stewart on a murder case.","tmdb":"tv/95350/1"},
+{"id":"man-of-tomorrow","title":"Man of Tomorrow","date":"2027-07-09","set":"Mid 2027","needs":["superman","peacemaker-s2"],"helps":["supergirl","lanterns"],"note":"The next Superman film. Peacemaker season 2 sets it up directly.","tmdb":"movie/1523140","recap":"Lex Luthor went to prison for what he did to Metropolis."}]}
+]}

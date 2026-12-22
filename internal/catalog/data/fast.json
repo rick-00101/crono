@@ -1,0 +1,20 @@
+{"id":"fast","name":"Fast & Furious","short":"Fast","code":"F","color":"#ad3683","genre":"Action & crime","art":"fast-five","goal":"fast-x","rank":12,
+"blurb":"The one where the third film is really the sixth.",
+"tip":"Tokyo Drift came out third but takes place after Fast & Furious 6.",
+"eras":[
+{"name":"Street racing","titles":[
+{"id":"the-fast-and-the-furious","title":"The Fast and the Furious","date":"2001-06-22","min":107,"tmdb":"movie/9799"},
+{"id":"2-fast-2-furious","title":"2 Fast 2 Furious","date":"2003-06-06","min":107,"needs":["the-fast-and-the-furious"],"note":"Introduces Roman and Tej.","tmdb":"movie/584","recap":"Brian, an undercover cop, let Dom go and lost his badge."},
+{"id":"fast-and-furious","title":"Fast & Furious","date":"2009-04-03","min":107,"needs":["the-fast-and-the-furious"],"note":"The original cast reunites.","tmdb":"movie/13804","recap":"Brian once let Dom escape. Dom has been on the run with Letty ever since."}]},
+{"name":"Heists","titles":[
+{"id":"fast-five","title":"Fast Five","date":"2011-04-29","min":130,"needs":["fast-and-furious"],"helps":["2-fast-2-furious"],"tmdb":"movie/51497","recap":"Dom was sentenced to prison, and Brian and Mia broke him out."},
+{"id":"fast-and-furious-6","title":"Fast & Furious 6","date":"2013-05-24","min":130,"needs":["fast-five"],"tmdb":"movie/82992","recap":"The crew got rich in Rio. Letty, thought dead, turned up in a photo."},
+{"id":"tokyo-drift","title":"The Fast and the Furious: Tokyo Drift","date":"2006-06-16","min":104,"note":"Released third, set sixth.","tmdb":"movie/9615"}]},
+{"name":"Saving the world","titles":[
+{"id":"furious-7","title":"Furious 7","date":"2015-04-03","min":137,"needs":["fast-and-furious-6"],"helps":["tokyo-drift"],"tmdb":"movie/168259","recap":"Owen Shaw was beaten, and his brother Deckard killed Han in Tokyo."},
+{"id":"the-fate-of-the-furious","title":"The Fate of the Furious","date":"2017-04-14","min":136,"needs":["furious-7"],"tmdb":"movie/337339","recap":"Dom and Letty are married. Brian has retired from it all with Mia."},
+{"id":"hobbs-and-shaw","title":"Hobbs & Shaw","date":"2019-08-02","min":137,"needs":["the-fate-of-the-furious"],"note":"Spin-off. Optional.","tmdb":"movie/384018","recap":"Hobbs and Deckard Shaw can't stand each other, but worked together against Cipher."},
+{"id":"f9","title":"F9","date":"2021-06-25","min":143,"needs":["the-fate-of-the-furious","tokyo-drift"],"tmdb":"movie/385128","recap":"Cipher is still free. Dom has a young son, named Brian. Han supposedly died in Tokyo."},
+{"id":"fast-x","title":"Fast X","date":"2023-05-19","min":141,"needs":["f9"],"helps":["fast-five","hobbs-and-shaw"],"tmdb":"movie/385687","recap":"In Rio, the crew robbed crime lord Hernan Reyes, who died. He had a son."},
+{"id":"fast-forever","title":"Fast Forever","date":"2028-03-17","needs":["fast-x"],"note":"Planned as the finale.","recap":"Dom and his son were left at a dam rigged with explosives. Gisele is alive."}]}
+]}

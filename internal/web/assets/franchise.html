@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>{{template "head" .}}
+<title>{{.F.Name}} watch order · Crono</title>
+<meta name="description" content="{{.F.Name}} in story or release order. Tick off what you've seen and get a route to what's left.">
+</head>
+<body>
+{{template "bar" .}}
+<div class="shell">
+{{template "library" .}}
+<main class="tint l-{{.F.ID}}">
+<form id="app" method="get" action="/{{.F.ID}}" autocomplete="off"{{if .O.Shared}} data-shared{{end}}>
+{{if .O.Shared}}<div class="shared" id="shared" hidden>
+<p>{{if .UpToName}}This route assumes you've seen every{{if .F.TV}}thing{{else}} film{{end}} up to {{.UpToName}}.{{else}}This is a shared route.{{end}} Your own progress hasn't changed.</p>
+<button type="button" id="adopt">Add to my progress</button> <a href="/{{.F.ID}}">Open mine instead</a>
+</div>{{end}}
+<div class="hero">{{template "art" .Art}}
+<h1 class="cover">{{.F.Name}}</h1>
+<div>
+<div class="sum" id="sum" role="status">
+{{if .Sum.Todo}}<p class="big">{{.Sum.Todo}} to watch</p><p>{{if .Sum.Minutes}}About {{.Time}}{{end}}{{if .Sum.Soon}}{{if .Sum.Minutes}}, plus {{end}}{{.Sum.Soon}} not out yet{{end}}</p>
+{{else}}<p class="big">All caught up</p>{{end}}
+</div>
+<p class="skipnote" id="cutnote"{{if not .Sum.Cut}} hidden{{end}}><span>{{.Sum.Cut}} more left out to fit your time.</span></p>
+<p class="skipnote" id="skipnote"{{if not .Sum.Skip}} hidden{{end}}><span>{{.Sum.Skip}} earlier {{if eq .Sum.Skip 1}}title is{{else}}titles are{{end}} optional, since you've already seen what came after.</span></p>
+</div>
+</div>
+<div class="fields">
+<p><label for="goal">Catching up for</label>
+<select id="goal" name="goal">
+<option value="">The whole franchise</option>
+{{range .F.Titles}}{{if $.F.CanTarget .}}<option value="{{.ID}}"{{if eq .ID $.O.Goal}} selected{{end}}>{{.Name}}</option>
+{{end}}{{end}}</select></p>
+<fieldset id="depth"><legend>How much</legend><div class="seg">
+<label><input type="radio" name="depth" value="essential"{{if eq .O.Depth "essential"}} checked{{end}}><span>Essentials<small data-depth="essential">{{index $.Hours "essential"}}</small></span></label>
+<label><input type="radio" name="depth" value="recommended"{{if eq .O.Depth "recommended"}} checked{{end}}><span>Recommended<small data-depth="recommended">{{index $.Hours "recommended"}}</small></span></label>
+<label><input type="radio" name="depth" value="everything"{{if eq .O.Depth "everything"}} checked{{end}}><span>Everything<small data-depth="everything">{{index $.Hours "everything"}}</small></span></label>
+</div></fieldset>
+<p><label for="hours">Hours I have</label>
+<input id="hours" name="hours" type="number" inputmode="numeric" min="1" max="999" placeholder="No limit" value="{{if .O.Hours}}{{.O.Hours}}{{end}}"></p>
+<fieldset><legend>Order</legend><div class="seg">
+{{if .F.FirstWatch}}<label><input type="radio" name="order" value="first"{{if eq .O.Order "first"}} checked{{end}}><span>First watch</span></label>
+{{end}}<label><input type="radio" name="order" value="story"{{if eq .O.Order "story"}} checked{{end}}><span>Story</span></label>
+<label><input type="radio" name="order" value="release"{{if eq .O.Order "release"}} checked{{end}}><span>Release</span></label>
+</div></fieldset>
+{{if .F.HasFilms}}<label class="check"><input type="checkbox" name="films" value="1"{{if .O.FilmsOnly}} checked{{end}}> Films only</label>{{end}}
+{{if .F.FillerEps}}<label class="check"><input type="checkbox" name="filler" value="1"{{if .O.Filler}} checked{{end}}> Include filler</label>{{end}}
+<noscript><button>Update route</button></noscript>
+</div>
+<div class="tools">
+<div class="seg" role="group" aria-label="Show">
+<label><input type="radio" name="view" value="route"{{if not .O.All}} checked{{end}}><span>My route</span></label>
+<label><input type="radio" name="view" value="all"{{if .O.All}} checked{{end}}><span>All titles</span></label>
+</div>
+<p class="upto" id="upto" hidden{{if .F.TV}} data-tv{{end}}>
+<label for="last">I've seen every{{if .F.TV}}thing{{else}} film{{end}} up to</label>
+<select id="last"><option value="">Choose a title</option></select><button type="button" id="mark">Tick them off</button>
+</p>
+</div>
+<p class="toast" id="toast" role="status" hidden><span></span> <button type="button">Undo</button></p>
+<p class="done" id="done"{{if or .Sum.Todo .O.All}} hidden{{end}}>{{if .GoalName}}You're ready for {{.GoalName}}, or you've already seen it.{{else}}You've seen everything here.{{end}}</p>
+<div class="slide"><ol class="road" id="road">
+{{range .Rows}}{{if .Heading}}<li class="era" data-era="{{.Era}}"{{if .Hidden}} hidden{{end}}><h2>{{.Heading}}</h2></li>
+{{else}}<li class="stop {{.State}}{{if .Goal}} goal{{end}}{{if .Soon}} soon{{end}}" data-i="{{.I}}"{{if .Hidden}} hidden{{end}}><label class="tick" title="Watched"><input type="checkbox" name="seen" value="{{.T.ID}}"{{if index $.O.Seen .T.ID}} checked{{end}}{{if .Soon}} disabled{{end}}><span class="dot"></span><span class="vh">Watched {{.T.Name}}</span></label>
+<a href="/title/{{.T.ID}}">{{template "pic" .}}<span class="t">{{.T.Name}}</span></a><p class="on"></p><p class="meta">{{.Meta}}</p></li>
+{{end}}{{end}}</ol></div>
+<p class="tip">Tick a circle when you've watched something. Pick a cover to see its story and episodes.{{if .F.Tip}} {{.F.Tip}}{{end}}</p>
+<div class="guides">{{range .F.Guides}}<a class="guide" href="/{{$.F.ID}}/{{.ID}}"><b>{{.Name}}</b><span>{{.Blurb}}</span></a>
+{{end}}</div>
+<button type="button" id="share" hidden>Copy link to this route</button>
+</form>
+<footer>Your progress stays in this browser. Show lengths are estimates; dates are US releases, or Japanese ones for anime.{{if .Media}} {{template "credit"}}{{end}}</footer>
+</main>
+</div>
+<script type="application/json" id="data">{{.Data}}</script>
+<script>{{.JS}}</script>
+</body>
+</html>

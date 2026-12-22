@@ -1,0 +1,34 @@
+{{define "title-part"}}<article class="d l-{{.F.ID}}" data-id="{{.T.ID}}" data-parts="{{.Parts}}">
+<div class="dtop">{{with .Info.Poster}}<img src="https://image.tmdb.org/t/p/w342{{.}}" alt="" width="342" height="513">{{end}}
+<div><h2>{{.T.Name}}</h2><p class="meta">{{.Meta}}</p>
+<p class="meta"><a href="/{{.F.ID}}">{{.F.Name}}</a></p>
+{{if not .Soon}}<button type="button" class="mark" hidden>Mark as watched</button>{{end}}</div></div>
+{{if .Spoils}}<details class="recap"><summary>Full summary, with spoilers</summary><p>{{.Info.Overview}}</p></details>{{else if .Info.Overview}}<p>{{.Info.Overview}}</p>{{end}}
+{{if .Country}}<h3>Where to watch in <span data-country="{{.Country}}">{{.Country}}</span></h3>
+{{if .Offers.Stream}}<p>Streams on {{range $i, $n := .Offers.Stream}}{{if $i}}, {{end}}{{$n}}{{end}}.</p>{{end}}
+{{if .Offers.Rent}}<p>Rent or buy on {{range $i, $n := .Offers.Rent}}{{if $i}}, {{end}}{{$n}}{{end}}.</p>{{end}}
+{{if not (or .Offers.Stream .Offers.Rent)}}<p>Nothing listed yet.</p>{{end}}
+<p><a href="{{.JustWatch}}" rel="noopener">Check on JustWatch</a></p>{{end}}
+{{if .T.Note}}<h3>Why watch it</h3><p>{{.T.Note}}</p>{{end}}
+{{if .T.Recap}}<details class="recap"><summary>What to remember first</summary><p>{{.T.Recap}}</p></details>{{end}}
+{{if .Needs}}<h3>Watch these first</h3><ul class="links">{{range .Needs}}<li><a href="/title/{{.ID}}">{{.Name}}</a></li>{{end}}</ul>{{end}}
+{{if .Siblings}}<h3>Seasons</h3><ul class="links">{{range .Siblings}}<li><a href="/title/{{.ID}}"{{if eq .ID $.T.ID}} aria-current="true"{{end}}>{{.Name}}</a></li>{{end}}</ul>{{end}}
+{{if .T.Filler}}<p class="tip">Filler episodes aren't from the manga. You can skip them and still follow the story.</p>{{end}}
+{{$many := gt (len .Seasons) 1}}{{range $i, $s := .Seasons}}{{if $many}}<details class="season"{{if eq $i 0}} open{{end}}><summary>Season {{.Number}} <span>{{len .Episodes}} episodes</span></summary>{{else}}<h3>Episodes</h3>{{end}}
+<ol class="eps">{{range .Episodes}}<li class="ep{{if .Filler}} filler{{end}}">{{if .Key}}<label>{{else}}<div>{{end}}{{if and .Key (not $.Soon)}}<input type="checkbox" value="{{.Key}}" autocomplete="off">{{end}}<b>{{.Number}}. {{.Name}}</b>{{if .Filler}}<i>Filler</i>{{end}}{{if .Minutes}} <span class="meta">{{.Minutes}} min</span>{{end}}{{if .Key}}</label>{{else}}</div>{{end}}
+{{if .Still}}<img src="https://image.tmdb.org/t/p/w185{{.Still}}" alt="" width="185" height="104" loading="lazy" decoding="async">{{end}}{{if .Overview}}<p>{{.Overview}}</p>{{end}}</li>
+{{end}}</ol>{{if $many}}</details>{{end}}{{end}}
+</article>{{end}}<!doctype html>
+<html lang="en">
+<head>{{template "head" .}}
+<title>{{.T.Name}} · Crono</title>
+<meta name="description" content="{{if .T.Note}}{{.T.Note}}{{else}}{{.T.Name}}, part of {{.F.Name}}.{{end}}">
+</head>
+<body>{{template "bar" .}}
+<div class="shell">{{template "library" .}}
+<main><div class="alone">{{template "title-part" .}}</div>
+<footer>Your progress stays in this browser.{{if .Media}} {{template "credit"}}{{end}}</footer></main>
+</div>
+<script>{{.JS}}</script>
+</body>
+</html>

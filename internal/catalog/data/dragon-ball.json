@@ -1,0 +1,42 @@
+{"id":"dragon-ball","name":"Dragon Ball","short":"Dragon Ball","code":"DB","color":"#b04a12","genre":"Anime","art":"dragon-ball-super","goal":"dragon-ball-super-super-hero","rank":21,"blurb":"Goku from childhood to Super Hero, without the filler or the contradictions.","tip":"Filler is left out unless you switch it on. Z Kai is a shorter cut of Z: watch one or the other. The old Z films, GT and Daima sit apart from the Super storyline. Filler list: animefillerlist.com.","tv":true,"first":["dragon-ball","dragon-ball-z-s1","dragon-ball-z-s2","dragon-ball-z-s3","dragon-ball-z-s4","dragon-ball-z-s5","dragon-ball-z-s6","dragon-ball-z-s7","dragon-ball-z-s8","dragon-ball-z-s9","dragon-ball-z-battle-of-gods","dragon-ball-z-resurrection-f","dragon-ball-super","dragon-ball-super-broly","dragon-ball-super-super-hero","dragon-ball-daima"],"filler":{"dragon-ball":"30-33,45,79-83,127-132,149-153","dragon-ball-z":"9-10,12-16,39-43,100,102,108-117,124-125,170-171,174,195-199,202-203,274,288"},
+"eras":[
+{"name":"Dragon Ball","titles":[
+{"id":"dragon-ball","title":"Dragon Ball","kind":"series","date":"1986-02-26","min":3825,"eps":153,"note":"Goku as a kid. Lighter and funnier than Z.","tmdb":"tv/12609/1"}]},
+{"name":"Dragon Ball Z","titles":[
+{"id":"dragon-ball-z-s1","title":"Dragon Ball Z: Saiyan Saga","kind":"series","date":"1989-04-26","min":975,"eps":39,"needs":["dragon-ball"],"note":"Five years later. Many people start here.","tmdb":"tv/12971/1","recap":"Goku beat Piccolo, married Chi-Chi and settled down."},
+{"id":"dragon-ball-z-s2","title":"Dragon Ball Z: Namek Saga","kind":"series","date":"1990-03-14","min":875,"eps":35,"needs":["dragon-ball-z-s1"],"tmdb":"tv/12971/2"},
+{"id":"dragon-ball-z-s3","title":"Dragon Ball Z: Frieza Saga","kind":"series","date":"1991-01-30","min":826,"eps":33,"needs":["dragon-ball-z-s2"],"tmdb":"tv/12971/3"},
+{"id":"dragon-ball-z-s4","title":"Dragon Ball Z: Androids Saga","kind":"series","date":"1991-09-18","min":801,"eps":32,"needs":["dragon-ball-z-s3"],"tmdb":"tv/12971/4","recap":"Goku became a Super Saiyan and beat Frieza on Namek."},
+{"id":"dragon-ball-z-s5","title":"Dragon Ball Z: Cell Saga","kind":"series","date":"1992-05-20","min":652,"eps":26,"needs":["dragon-ball-z-s4"],"tmdb":"tv/12971/5"},
+{"id":"dragon-ball-z-s6","title":"Dragon Ball Z: Cell Games Saga","kind":"series","date":"1992-11-25","min":725,"eps":29,"needs":["dragon-ball-z-s5"],"tmdb":"tv/12971/6"},
+{"id":"dragon-ball-z-s7","title":"Dragon Ball Z: World Tournament Saga","kind":"series","date":"1993-07-28","min":625,"eps":25,"needs":["dragon-ball-z-s6"],"tmdb":"tv/12971/7","recap":"Gohan beat Cell. Goku died saving everyone."},
+{"id":"dragon-ball-z-s8","title":"Dragon Ball Z: Majin Buu Saga","kind":"series","date":"1994-03-09","min":855,"eps":34,"needs":["dragon-ball-z-s7"],"tmdb":"tv/12971/8"},
+{"id":"dragon-ball-z-s9","title":"Dragon Ball Z: Kid Buu Saga","kind":"series","date":"1995-02-01","min":988,"eps":38,"needs":["dragon-ball-z-s8"],"tmdb":"tv/12971/9"}]},
+{"name":"Dragon Ball Super","titles":[
+{"id":"dragon-ball-z-battle-of-gods","title":"Dragon Ball Z: Battle of Gods","date":"2013-03-30","min":85,"needs":["dragon-ball-z-s9"],"note":"Super retells it in episodes 1–14, so either one will do.","tmdb":"movie/126963","recap":"Majin Buu is gone, and the good half of him lives with Mr. Satan."},
+{"id":"dragon-ball-z-resurrection-f","title":"Dragon Ball Z: Resurrection 'F'","date":"2015-04-18","min":93,"needs":["dragon-ball-z-battle-of-gods"],"note":"Super retells this one too, in episodes 15–27.","tmdb":"movie/303857"},
+{"id":"dragon-ball-super","title":"Dragon Ball Super","kind":"series","date":"2015-07-05","min":3144,"eps":131,"needs":["dragon-ball-z-s9"],"helps":["dragon-ball-z-battle-of-gods"],"note":"The first 27 episodes cover the two films before it. New story from episode 28.","tmdb":"tv/62715/1"},
+{"id":"dragon-ball-super-broly","title":"Dragon Ball Super: Broly","date":"2018-12-14","min":101,"needs":["dragon-ball-super"],"note":"A new Broly. Ignore the 1990s films.","tmdb":"movie/503314","recap":"Goku and Vegeta won the Tournament of Power, and Frieza was brought back to life for helping."},
+{"id":"dragon-ball-super-super-hero","title":"Dragon Ball Super: Super Hero","date":"2022-06-11","min":100,"needs":["dragon-ball-super-broly"],"note":"Gohan and Piccolo take the lead.","tmdb":"movie/610150"},
+{"id":"dragon-ball-super-beerus","title":"Dragon Ball Super: Beerus","kind":"series","date":"2026-10-11","min":456,"eps":19,"note":"A remastered new edit of Super's opening arc. Still airing, and nothing new to the story.","tmdb":"tv/312359/1"}]},
+{"name":"Set apart","titles":[
+{"id":"dragon-ball-daima","title":"Dragon Ball Daima","kind":"series","date":"2024-10-11","min":488,"eps":20,"needs":["dragon-ball-z-s9"],"note":"Set right after Buu. Akira Toriyama's last story.","tmdb":"tv/236994/1"},
+{"id":"dragon-ball-gt","title":"Dragon Ball GT","kind":"series","date":"1996-02-07","min":1600,"eps":64,"needs":["dragon-ball-z-s9"],"note":"A different sequel to Z, made without the manga. Super ignores it.","tmdb":"tv/12697/1"},
+{"id":"dragon-ball-z-kai","title":"Dragon Ball Z Kai","kind":"series","date":"2009-04-05","min":4108,"eps":158,"helps":["dragon-ball"],"note":"Z with the filler cut and new voices: 158 episodes instead of 291.","tmdb":"tv/61709/1,2,3,4,5,6"},
+{"id":"bardock-the-father-of-goku","title":"Dragon Ball Z: Bardock – The Father of Goku","date":"1990-10-17","min":48,"note":"TV special about the end of the Saiyans.","tmdb":"movie/39323"},
+{"id":"the-history-of-trunks","title":"Dragon Ball Z: The History of Trunks","date":"1993-02-24","min":48,"needs":["dragon-ball-z-s4"],"note":"TV special about the future Trunks comes from.","tmdb":"movie/39324"},
+{"id":"the-path-to-power","title":"Dragon Ball: The Path to Power","date":"1996-03-04","min":80,"note":"The start of Dragon Ball, retold in one film.","tmdb":"movie/39148"},
+{"id":"dragon-ball-z-dead-zone","title":"Dragon Ball Z: Dead Zone","date":"1989-07-15","min":41,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/28609"},
+{"id":"dragon-ball-z-the-worlds-strongest","title":"Dragon Ball Z: The World's Strongest","date":"1990-03-10","min":60,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39100"},
+{"id":"dragon-ball-z-the-tree-of-might","title":"Dragon Ball Z: The Tree of Might","date":"1990-07-07","min":65,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39101"},
+{"id":"dragon-ball-z-lord-slug","title":"Dragon Ball Z: Lord Slug","date":"1991-03-09","min":52,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39102"},
+{"id":"dragon-ball-z-coolers-revenge","title":"Dragon Ball Z: Cooler's Revenge","date":"1991-07-20","min":48,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/24752"},
+{"id":"dragon-ball-z-the-return-of-cooler","title":"Dragon Ball Z: The Return of Cooler","date":"1992-03-07","min":46,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39103"},
+{"id":"dragon-ball-z-super-android-13","title":"Dragon Ball Z: Super Android 13!","date":"1992-07-11","min":46,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39104"},
+{"id":"dragon-ball-z-broly-1993","title":"Dragon Ball Z: Broly – The Legendary Super Saiyan","date":"1993-03-06","min":70,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/34433"},
+{"id":"dragon-ball-z-bojack-unbound","title":"Dragon Ball Z: Bojack Unbound","date":"1993-07-10","min":51,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39105"},
+{"id":"dragon-ball-z-broly-second-coming","title":"Dragon Ball Z: Broly – Second Coming","date":"1994-03-12","min":52,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/44251"},
+{"id":"dragon-ball-z-bio-broly","title":"Dragon Ball Z: Bio-Broly","date":"1994-07-09","min":46,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39106"},
+{"id":"dragon-ball-z-fusion-reborn","title":"Dragon Ball Z: Fusion Reborn","date":"1995-03-04","min":52,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39107"},
+{"id":"dragon-ball-z-wrath-of-the-dragon","title":"Dragon Ball Z: Wrath of the Dragon","date":"1995-07-15","min":51,"note":"Side story that doesn't fit the main timeline.","tmdb":"movie/39108"}]}
+]}

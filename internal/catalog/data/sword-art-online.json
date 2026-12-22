@@ -1,0 +1,15 @@
+{"id":"sword-art-online","name":"Sword Art Online","short":"Sword Art Online","code":"SA","color":"#3467b8","genre":"Anime","art":"sword-art-online-s1","goal":"sword-art-online-s4","rank":23,"blurb":"Four seasons, a film between them, and a retelling of the beginning.","tip":"The Progressive films retell the first floors of season 1 from Asuna's side. A new film, Integral Domain, is announced for 2028.","tv":true,"first":["sword-art-online-s1","sword-art-online-s2","sword-art-online-ordinal-scale","sword-art-online-s3","sword-art-online-s4","sword-art-online-progressive-1","sword-art-online-progressive-2","gun-gale-online-s1","gun-gale-online-s2"],
+"eras":[
+{"name":"Aincrad","titles":[
+{"id":"sword-art-online-s1","title":"Sword Art Online, season 1","kind":"series","date":"2012-07-08","min":577,"eps":25,"note":"Start here. Two arcs: Aincrad and Fairy Dance.","tmdb":"tv/45782/1"},
+{"id":"sword-art-online-progressive-1","title":"Sword Art Online Progressive: Aria of a Starless Night","date":"2021-10-30","min":97,"helps":["sword-art-online-s1"],"note":"The first floor again, from Asuna's side.","tmdb":"movie/761898"},
+{"id":"sword-art-online-progressive-2","title":"Sword Art Online Progressive: Scherzo of Deep Night","date":"2022-10-22","min":100,"needs":["sword-art-online-progressive-1"],"tmdb":"movie/893712"}]},
+{"name":"After Aincrad","titles":[
+{"id":"sword-art-online-s2","title":"Sword Art Online, season 2","kind":"series","date":"2014-07-05","min":552,"eps":24,"needs":["sword-art-online-s1"],"note":"Gun Gale Online, then two shorter stories. Mother's Rosario is a favorite.","tmdb":"tv/45782/2","recap":"Kirito and Asuna escaped SAO, and he freed her from Alfheim. Kayaba, who built the game, is dead."},
+{"id":"gun-gale-online-s1","title":"Sword Art Online Alternative: Gun Gale Online, season 1","kind":"series","date":"2018-04-08","min":276,"eps":12,"helps":["sword-art-online-s2"],"note":"Spin-off with a new cast. Works alone.","tmdb":"tv/78204/1"},
+{"id":"gun-gale-online-s2","title":"Sword Art Online Alternative: Gun Gale Online, season 2","kind":"series","date":"2024-10-05","min":276,"eps":12,"needs":["gun-gale-online-s1"],"tmdb":"tv/78204/2"},
+{"id":"sword-art-online-ordinal-scale","title":"Sword Art Online: Ordinal Scale","date":"2017-02-18","min":119,"needs":["sword-art-online-s2"],"note":"Part of the main story, set just before season 3.","tmdb":"movie/413594"}]},
+{"name":"Alicization","titles":[
+{"id":"sword-art-online-s3","title":"Sword Art Online: Alicization","kind":"series","date":"2018-10-07","min":576,"eps":24,"needs":["sword-art-online-s2"],"helps":["sword-art-online-ordinal-scale"],"tmdb":"tv/45782/3","recap":"Kirito is testing a machine that reads the soul. A killer from SAO is still free."},
+{"id":"sword-art-online-s4","title":"Sword Art Online: War of Underworld","kind":"series","date":"2019-10-13","min":529,"eps":23,"needs":["sword-art-online-s3"],"helps":["sword-art-online-ordinal-scale"],"tmdb":"tv/45782/4","recap":"Kirito is in a coma inside Underworld. Eugeo is dead, and Alice is looking after Kirito."}]}
+]}

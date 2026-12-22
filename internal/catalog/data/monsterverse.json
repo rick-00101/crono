@@ -1,0 +1,15 @@
+{"id":"monsterverse","name":"MonsterVerse","short":"MonsterVerse","code":"MV","color":"#00757a","genre":"Sci-fi","art":"godzilla-x-kong-the-new-empire","goal":"godzilla-x-kong-supernova","rank":14,
+"blurb":"Godzilla, Kong and the people running away from them.",
+"eras":[
+{"name":"First contact","titles":[
+{"id":"kong-skull-island","title":"Kong: Skull Island","date":"2017-03-10","min":118,"set":"1973","tmdb":"movie/293167"},
+{"id":"skull-island-series","title":"Skull Island","kind":"series","date":"2023-06-22","min":180,"eps":8,"set":"1990s","helps":["kong-skull-island"],"note":"Animated. Optional.","tmdb":"tv/117678"},
+{"id":"godzilla-2014","title":"Godzilla","date":"2014-05-16","min":123,"set":"2014","tmdb":"movie/124905"},
+{"id":"monarch-s1","title":"Monarch: Legacy of Monsters, season 1","kind":"series","date":"2023-11-17","min":460,"eps":10,"set":"1950s and 2015","needs":["godzilla-2014"],"helps":["kong-skull-island"],"tmdb":"tv/202411/1","recap":"Godzilla fought two MUTOs in San Francisco, and the world learned monsters are real."},
+{"id":"monarch-s2","title":"Monarch: Legacy of Monsters, season 2","kind":"series","date":"2026-02-27","min":460,"eps":10,"set":"2017","needs":["monarch-s1","kong-skull-island"],"tmdb":"tv/202411/2","recap":"Lee Shaw stayed behind in the rift. The others came out two years later, on Skull Island."}]},
+{"name":"Titans collide","titles":[
+{"id":"godzilla-king-of-the-monsters","title":"Godzilla: King of the Monsters","date":"2019-05-31","min":131,"set":"2019","needs":["godzilla-2014"],"tmdb":"movie/373571","recap":"Godzilla beat the MUTOs in 2014, then went back to the sea."},
+{"id":"godzilla-vs-kong","title":"Godzilla vs. Kong","date":"2021-03-31","min":113,"set":"2024","needs":["kong-skull-island","godzilla-king-of-the-monsters"],"tmdb":"movie/399566","recap":"Godzilla is king of the Titans. Someone bought one of Ghidorah's severed heads."},
+{"id":"godzilla-x-kong-the-new-empire","title":"Godzilla x Kong: The New Empire","date":"2024-03-29","min":115,"set":"2027","needs":["godzilla-vs-kong"],"tmdb":"movie/823464","recap":"Kong lives in the Hollow Earth, Godzilla rules the surface, and they keep apart."},
+{"id":"godzilla-x-kong-supernova","title":"Godzilla x Kong: Supernova","date":"2027-03-26","needs":["godzilla-x-kong-the-new-empire"],"tmdb":"movie/1288438","recap":"Godzilla and Kong beat the Skar King together. Kong has found others of his kind."}]}
+]}

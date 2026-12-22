@@ -1,0 +1,23 @@
+{"id":"fate","name":"Fate","short":"Fate","code":"FT","color":"#c03560","genre":"Anime","art":"fate-stay-night-ubw-s1","goal":"fate-strange-fake","rank":17,"blurb":"One Holy Grail War told three different ways, plus everything around it.","tip":"The same war is told in three versions, called routes. Unlimited Blade Works and Heaven's Feel are two of them, so they contradict each other on purpose. Fate/Zero is a prequel that gives away their secrets, so save it for after.","tv":true,"first":["fate-stay-night-ubw-s1","fate-stay-night-ubw-s2","heavens-feel-1","heavens-feel-2","heavens-feel-3","fate-zero-s1","fate-zero-s2","lord-el-melloi-ii","fate-strange-fake","fate-stay-night-2006"],
+"eras":[
+{"name":"The Fourth Holy Grail War","titles":[
+{"id":"fate-zero-s1","title":"Fate/Zero, season 1","kind":"series","date":"2011-10-02","min":345,"eps":13,"helps":["heavens-feel-3"],"note":"The prequel. It reveals the big secrets of stay night, so it works best second.","tmdb":"tv/45845/1"},
+{"id":"fate-zero-s2","title":"Fate/Zero, season 2","kind":"series","date":"2012-04-08","min":281,"eps":12,"needs":["fate-zero-s1"],"tmdb":"tv/45845/2"}]},
+{"name":"The Fifth Holy Grail War","titles":[
+{"id":"fate-stay-night-2006","title":"Fate/stay night (2006)","kind":"series","date":"2006-01-07","min":577,"eps":24,"note":"The first adaptation, mostly Saber's route. An older production, and optional today.","tmdb":"tv/37858/1"},
+{"id":"fate-stay-night-ubw-s1","title":"Fate/stay night: Unlimited Blade Works, season 1","kind":"series","date":"2014-10-05","min":380,"eps":13,"note":"Rin's route, and the best place to start. Includes the prologue episode.","tmdb":"tv/61415/0:1-1,1"},
+{"id":"fate-stay-night-ubw-s2","title":"Fate/stay night: Unlimited Blade Works, season 2","kind":"series","date":"2015-04-05","min":313,"eps":13,"needs":["fate-stay-night-ubw-s1"],"tmdb":"tv/61415/2"},
+{"id":"heavens-feel-1","title":"Fate/stay night: Heaven's Feel I. Presage Flower","date":"2017-10-14","min":120,"needs":["fate-stay-night-ubw-s2"],"note":"Sakura's route. It skips the setup, because it assumes you've seen Unlimited Blade Works.","tmdb":"movie/283984","recap":"The war starts over from the beginning. Shiro doesn't remember Unlimited Blade Works, but you should: seven mages, seven Servants, one Grail."},
+{"id":"heavens-feel-2","title":"Fate/stay night: Heaven's Feel II. Lost Butterfly","date":"2019-01-12","min":117,"needs":["heavens-feel-1"],"tmdb":"movie/390634","recap":"A shadow is swallowing Servants and townspeople. Shiro lost Saber to it."},
+{"id":"heavens-feel-3","title":"Fate/stay night: Heaven's Feel III. Spring Song","date":"2020-08-15","min":120,"needs":["heavens-feel-2"],"tmdb":"movie/390635","recap":"Shiro chose Sakura over his ideals, and now carries Archer's arm."}]},
+{"name":"After the war","titles":[
+{"id":"lord-el-melloi-ii","title":"Lord El-Melloi II's Case Files","kind":"series","date":"2019-07-07","min":299,"eps":13,"needs":["fate-zero-s2"],"note":"Mysteries with a survivor of Fate/Zero, ten years on.","tmdb":"tv/85368/1","recap":"Waver Velvet fought in the Fourth War as a student, beside the King of Conquerors."},
+{"id":"fate-strange-fake","title":"Fate/strange Fake","kind":"series","date":"2024-12-31","min":315,"eps":13,"needs":["fate-stay-night-ubw-s2"],"helps":["heavens-feel-3","fate-zero-s2","lord-el-melloi-ii"],"note":"A copied Grail War breaks out in America. Set a few years after stay night.","tmdb":"tv/229858/1"}]},
+{"name":"Other worlds","titles":[
+{"id":"fate-apocrypha","title":"Fate/Apocrypha","kind":"series","date":"2017-07-02","min":575,"eps":25,"note":"Another timeline: two teams of seven. Stands alone.","tmdb":"tv/72304/1"},
+{"id":"fate-grand-order-first-order","title":"Fate/Grand Order: First Order","date":"2016-12-31","min":72,"note":"Sets up the mobile game story.","tmdb":"movie/428142"},
+{"id":"fate-grand-order-camelot-1","title":"Fate/Grand Order: Camelot, part 1","date":"2020-12-05","min":90,"needs":["fate-grand-order-first-order"],"tmdb":"movie/637202"},
+{"id":"fate-grand-order-camelot-2","title":"Fate/Grand Order: Camelot, part 2","date":"2021-05-15","min":96,"needs":["fate-grand-order-camelot-1"],"tmdb":"movie/637462"},
+{"id":"fate-grand-order-babylonia","title":"Fate/Grand Order: Babylonia","kind":"series","date":"2019-10-05","min":485,"eps":21,"needs":["fate-grand-order-first-order"],"note":"The strongest part of the game adaptations.","tmdb":"tv/90677/1"},
+{"id":"fate-grand-order-solomon","title":"Fate/Grand Order: Solomon","date":"2021-07-30","min":94,"needs":["fate-grand-order-babylonia"],"helps":["fate-grand-order-camelot-2"],"note":"Ends the first story arc.","tmdb":"movie/829920"}]}
+]}

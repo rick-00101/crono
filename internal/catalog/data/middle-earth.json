@@ -1,0 +1,19 @@
+{"id":"middle-earth","name":"Middle-earth","short":"Middle-earth","code":"ME","color":"#2e7d43","genre":"Fantasy","art":"the-fellowship-of-the-ring","goal":"","rank":7,
+"blurb":"The Lord of the Rings, The Hobbit and the shows and films around them.",
+"tip":"First time? Watch The Lord of the Rings before The Hobbit. The Rings of Power is a separate production. Runtimes are for the theatrical cuts.",
+"eras":[
+{"name":"The Second Age","titles":[
+{"id":"the-rings-of-power-s1","title":"The Rings of Power, season 1","kind":"series","date":"2022-09-01","min":560,"eps":8,"tmdb":"tv/84773/1"},
+{"id":"the-rings-of-power-s2","title":"The Rings of Power, season 2","kind":"series","date":"2024-08-29","min":540,"eps":8,"needs":["the-rings-of-power-s1"],"tmdb":"tv/84773/2","recap":"Halbrand turned out to be Sauron. The first three Elven rings have been made."},
+{"id":"the-rings-of-power-s3","title":"The Rings of Power, season 3","kind":"series","date":"2026-11-11","min":520,"eps":8,"needs":["the-rings-of-power-s2"],"tmdb":"tv/84773/3","recap":"Sauron killed Celebrimbor and took the Nine. Gandalf found his name, and Eregion fell."}]},
+{"name":"Before the War of the Ring","titles":[
+{"id":"the-war-of-the-rohirrim","title":"The War of the Rohirrim","date":"2024-12-13","min":134,"set":"183 years before The Two Towers","note":"Animated. The story behind Helm's Deep.","tmdb":"movie/839033"},
+{"id":"an-unexpected-journey","title":"The Hobbit: An Unexpected Journey","date":"2012-12-14","min":169,"set":"60 years before Fellowship","tmdb":"movie/49051"},
+{"id":"the-desolation-of-smaug","title":"The Hobbit: The Desolation of Smaug","date":"2013-12-13","min":161,"needs":["an-unexpected-journey"],"tmdb":"movie/57158","recap":"Bilbo found a ring that makes him invisible. The dwarves can now see the Lonely Mountain."},
+{"id":"the-battle-of-the-five-armies","title":"The Hobbit: The Battle of the Five Armies","date":"2014-12-17","min":144,"needs":["the-desolation-of-smaug"],"tmdb":"movie/122917","recap":"Smaug is awake, angry and flying toward Lake-town."},
+{"id":"the-hunt-for-gollum","title":"The Hunt for Gollum","date":"2027-12-17","needs":["the-fellowship-of-the-ring"],"helps":["the-return-of-the-king","an-unexpected-journey"],"note":"Set between The Hobbit and Fellowship.","tmdb":"movie/1090869","recap":"Gollum had the Ring for centuries before Bilbo took it, and he knows the name Baggins."}]},
+{"name":"The War of the Ring","titles":[
+{"id":"the-fellowship-of-the-ring","title":"The Fellowship of the Ring","date":"2001-12-19","min":178,"note":"Start here.","tmdb":"movie/120"},
+{"id":"the-two-towers","title":"The Two Towers","date":"2002-12-18","min":179,"needs":["the-fellowship-of-the-ring"],"tmdb":"movie/121","recap":"Gandalf fell in Moria and Boromir is dead. Frodo and Sam went on alone. Merry and Pippin were captured."},
+{"id":"the-return-of-the-king","title":"The Return of the King","date":"2003-12-17","min":201,"needs":["the-two-towers"],"tmdb":"movie/122","recap":"Saruman lost at Helm's Deep. Gollum is guiding Frodo and Sam, and has a plan of his own."}]}
+]}

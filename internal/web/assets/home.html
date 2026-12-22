@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>{{template "head" .}}
+<title>Crono: what to watch, in what order</title>
+<meta name="description" content="Watch orders for Marvel, Star Wars, DC and more. Tick off what you've seen and get a route to the film you want to catch up on.">
+</head>
+<body>
+{{template "bar" .}}
+<div class="shell">
+{{template "library" .}}
+<main>
+<h1 class="vh">Watch orders for film franchises</h1>
+<a class="gap l-mcu" id="gap" href="/mcu?upto=avengers-endgame&amp;goal=avengers-doomsday">
+<span class="ends"><b>Endgame</b><i></i><b>Doomsday</b></span>
+<span>Stopped at Endgame? See the {{.Gap}} titles worth watching before Doomsday.</span>
+</a>
+<fieldset class="pills" id="genres" hidden><legend class="vh">Genre</legend>
+<label><input type="radio" name="genre" value="" checked autocomplete="off"><span>All</span></label>
+{{range .Genres}}<label><input type="radio" name="genre" value="{{.Name}}" autocomplete="off"><span>{{.Name}}</span></label>
+{{end}}</fieldset>
+<p id="none" class="done" hidden>Nothing matches that. Try part of a title, like "thor".</p>
+{{range .Lines}}<section class="shelf l-{{.F.ID}}" data-line="{{.F.ID}}" data-name="{{.F.Name}}" data-genre="{{.F.Genre}}"><ul>
+<li class="lead"><a class="cover" href="/{{.F.ID}}">{{with .Art}}<img src="https://image.tmdb.org/t/p/w500{{.}}" alt="" width="500" height="281" loading="lazy" decoding="async">{{end}}<h2>{{.F.Name}}</h2><span data-count="{{.F.ID}}">{{template "count" .}}</span><b>Plan my route</b></a></li>
+{{range .Cards}}<li class="tile" data-id="{{.T.ID}}"{{if .Soon}} data-soon{{end}}><a href="/title/{{.T.ID}}">{{template "pic" .}}<span class="t">{{.T.Name}}</span></a><p class="on"></p><p class="meta">{{.Meta}}</p></li>
+{{end}}</ul></section>
+{{end}}
+<footer>Your progress stays in this browser. No account, no tracking.{{if .Media}} {{template "credit"}}{{end}}</footer>
+</main>
+</div>
+<script>{{.JS}}</script>
+</body>
+</html>

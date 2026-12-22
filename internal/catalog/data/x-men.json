@@ -1,0 +1,21 @@
+{"id":"x-men","name":"X-Men","short":"X-Men","code":"X","color":"#806200","genre":"Superheroes","art":"x-men-days-of-future-past","goal":"deadpool-and-wolverine","rank":6,
+"blurb":"The Fox films, whose cast is back for Doomsday.",
+"tip":"Continuity here is loose. Days of Future Past rewrites the timeline, so films after it follow a new history.",
+"eras":[
+{"name":"Original timeline","titles":[
+{"id":"x-men-first-class","title":"X-Men: First Class","date":"2011-06-03","min":132,"set":"1962","note":"Young Xavier and Magneto.","tmdb":"movie/49538"},
+{"id":"x-men-origins-wolverine","title":"X-Men Origins: Wolverine","date":"2009-05-01","min":107,"set":"Mostly 1979","tmdb":"movie/2080"},
+{"id":"x-men","title":"X-Men","date":"2000-07-14","min":104,"set":"Early 2000s","note":"Introduces the original cast, many of whom return in Doomsday.","tmdb":"movie/36657"},
+{"id":"x2","title":"X2: X-Men United","date":"2003-05-02","min":133,"set":"Early 2000s","needs":["x-men"],"note":"Widely considered the best of the originals.","tmdb":"movie/36658","recap":"Magneto is in a plastic prison. Logan left to find out who he used to be. Mystique is posing as Senator Kelly."},
+{"id":"x-men-the-last-stand","title":"X-Men: The Last Stand","date":"2006-05-26","min":104,"set":"Mid 2000s","needs":["x2"],"tmdb":"movie/36668","recap":"Jean sacrificed herself to save the team at Alkali Lake."},
+{"id":"the-wolverine","title":"The Wolverine","date":"2013-07-26","min":126,"set":"2013","needs":["x-men-the-last-stand"],"tmdb":"movie/76170","recap":"Logan had to kill Jean to stop the Phoenix, and it haunts him."},
+{"id":"x-men-days-of-future-past","title":"X-Men: Days of Future Past","date":"2014-05-23","min":131,"set":"2023 and 1973","needs":["x2","x-men-first-class"],"helps":["x-men-the-last-stand","the-wolverine"],"note":"Brings both casts together and resets the timeline.","tmdb":"movie/127585","recap":"Xavier and Magneto were friends before Cuba split them in 1962. Mystique went with Magneto."}]},
+{"name":"New timeline","titles":[
+{"id":"x-men-apocalypse","title":"X-Men: Apocalypse","date":"2016-05-27","min":144,"set":"1983","needs":["x-men-days-of-future-past"],"tmdb":"movie/246655","recap":"History was rewritten in 1973. Mystique is seen as a hero, and Magneto disappeared."},
+{"id":"dark-phoenix","title":"Dark Phoenix","date":"2019-06-07","min":114,"set":"1992","needs":["x-men-apocalypse"],"tmdb":"movie/320288","recap":"Jean let her full power loose to beat Apocalypse. The X-Men are now public heroes."},
+{"id":"deadpool","title":"Deadpool","date":"2016-02-12","min":108,"set":"2016","note":"Stands alone.","tmdb":"movie/293660"},
+{"id":"deadpool-2","title":"Deadpool 2","date":"2018-05-18","min":119,"set":"2018","needs":["deadpool"],"tmdb":"movie/383498","recap":"Wade was cured of cancer, got his healing powers and found Vanessa again."},
+{"id":"the-new-mutants","title":"The New Mutants","date":"2020-08-28","min":94,"note":"Stands alone.","tmdb":"movie/340102"},
+{"id":"logan","title":"Logan","date":"2017-03-03","min":137,"set":"2029","helps":["x-men","x2"],"note":"Works alone, and lands harder if you know Wolverine.","tmdb":"movie/263115"},
+{"ref":"deadpool-and-wolverine"}]}
+]}

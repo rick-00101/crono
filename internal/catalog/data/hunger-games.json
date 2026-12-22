@@ -1,0 +1,13 @@
+{"id":"hunger-games","name":"The Hunger Games","short":"Hunger Games","code":"HG","color":"#b8470b","genre":"Sci-fi","art":"catching-fire","goal":"sunrise-on-the-reaping","rank":10,
+"blurb":"Katniss's four films and the two prequels.",
+"tip":"Set order starts with the prequels, but they were made for people who already know Katniss's story.",
+"eras":[
+{"name":"Before Katniss","titles":[
+{"id":"the-ballad-of-songbirds-and-snakes","title":"The Ballad of Songbirds & Snakes","date":"2023-11-17","min":157,"set":"10th Games","note":"A young Coriolanus Snow.","tmdb":"movie/695721"},
+{"id":"sunrise-on-the-reaping","title":"Sunrise on the Reaping","date":"2026-11-20","min":158,"set":"50th Games","needs":["catching-fire"],"helps":["mockingjay-part-2","the-ballad-of-songbirds-and-snakes"],"note":"Haymitch's Games.","tmdb":"movie/1300968","recap":"Haymitch, Katniss's mentor, won the 50th Games, when twice as many tributes were sent in."}]},
+{"name":"The Girl on Fire","titles":[
+{"id":"the-hunger-games","title":"The Hunger Games","date":"2012-03-23","min":142,"set":"74th Games","tmdb":"movie/70160"},
+{"id":"catching-fire","title":"Catching Fire","date":"2013-11-22","min":146,"set":"75th Games","needs":["the-hunger-games"],"tmdb":"movie/101299","recap":"Katniss and Peeta both won by threatening to eat poison berries, which humiliated the Capitol."},
+{"id":"mockingjay-part-1","title":"Mockingjay – Part 1","date":"2014-11-21","min":123,"needs":["catching-fire"],"tmdb":"movie/131631","recap":"Katniss blew out the arena's force field. Peeta was captured and District 12 was destroyed."},
+{"id":"mockingjay-part-2","title":"Mockingjay – Part 2","date":"2015-11-20","min":137,"needs":["mockingjay-part-1"],"tmdb":"movie/131634","recap":"Peeta was rescued, but the Capitol had brainwashed him to fear Katniss."}]}
+]}

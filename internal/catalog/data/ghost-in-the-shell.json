@@ -1,0 +1,21 @@
+{"id":"ghost-in-the-shell","name":"Ghost in the Shell","short":"Ghost in the Shell","code":"GS","color":"#0b7a75","genre":"Anime","art":"ghost-in-the-shell-1995","goal":"","rank":24,"blurb":"Four versions of the same team that never connect.","tip":"These are separate takes on one manga, not one long story. Pick a group and watch that. The 1995 film and Stand Alone Complex are the usual starting points.","tv":true,"first":["ghost-in-the-shell-1995","ghost-in-the-shell-innocence","stand-alone-complex-s1","stand-alone-complex-s2","solid-state-society","sac-2045-s1","sac-2045-s2","the-ghost-in-the-shell-2026"],
+"eras":[
+{"name":"The original films","titles":[
+{"id":"ghost-in-the-shell-1995","title":"Ghost in the Shell","date":"1995-11-18","min":83,"note":"The classic. Start here.","tmdb":"movie/9323"},
+{"id":"ghost-in-the-shell-innocence","title":"Ghost in the Shell 2: Innocence","date":"2004-03-06","min":100,"needs":["ghost-in-the-shell-1995"],"tmdb":"movie/12140","recap":"The Major merged with the Puppet Master and disappeared. Batou is still looking for her."}]},
+{"name":"Stand Alone Complex","titles":[
+{"id":"stand-alone-complex-s1","title":"Ghost in the Shell: Stand Alone Complex, season 1","kind":"series","date":"2002-10-01","min":650,"eps":26,"note":"A detective series. No need to see the films first.","tmdb":"tv/1095/1"},
+{"id":"stand-alone-complex-s2","title":"Ghost in the Shell: Stand Alone Complex, season 2","kind":"series","date":"2004-01-01","min":650,"eps":26,"needs":["stand-alone-complex-s1"],"note":"Also called 2nd GIG.","tmdb":"tv/1095/2"},
+{"id":"solid-state-society","title":"Ghost in the Shell: Solid State Society","date":"2006-09-01","min":105,"needs":["stand-alone-complex-s2"],"tmdb":"movie/18874","recap":"The Major left Section 9 two years ago."},
+{"id":"sac-2045-s1","title":"Ghost in the Shell: SAC_2045, season 1","kind":"series","date":"2020-04-23","min":300,"eps":12,"needs":["stand-alone-complex-s2"],"helps":["solid-state-society"],"note":"Continues Stand Alone Complex in 3D animation.","tmdb":"tv/90293/1"},
+{"id":"sac-2045-s2","title":"Ghost in the Shell: SAC_2045, season 2","kind":"series","date":"2022-05-23","min":304,"eps":12,"needs":["sac-2045-s1"],"tmdb":"tv/90293/2"}]},
+{"name":"Arise","titles":[
+{"id":"arise-1","title":"Ghost in the Shell: Arise 1 – Ghost Pain","date":"2013-06-22","min":58,"note":"How the team came together. A new continuity.","tmdb":"movie/196750"},
+{"id":"arise-2","title":"Ghost in the Shell: Arise 2 – Ghost Whispers","date":"2013-11-29","min":57,"needs":["arise-1"],"tmdb":"movie/212168"},
+{"id":"arise-3","title":"Ghost in the Shell: Arise 3 – Ghost Tears","date":"2014-06-28","min":59,"needs":["arise-2"],"tmdb":"movie/240341"},
+{"id":"arise-4","title":"Ghost in the Shell: Arise 4 – Ghost Stands Alone","date":"2014-09-06","min":59,"needs":["arise-3"],"tmdb":"movie/279254"},
+{"id":"arise-alternative-architecture","title":"Ghost in the Shell: Arise – Alternative Architecture","kind":"series","date":"2015-04-05","min":240,"eps":10,"note":"The four Arise films cut into TV episodes, plus a new two-part story that leads into the 2015 film.","tmdb":"tv/62070/1"},
+{"id":"ghost-in-the-shell-the-new-movie","title":"Ghost in the Shell: The New Movie","date":"2015-06-20","min":100,"needs":["arise-4"],"helps":["arise-alternative-architecture"],"tmdb":"movie/334376"}]},
+{"name":"The 2026 series","titles":[
+{"id":"the-ghost-in-the-shell-2026","title":"The Ghost in the Shell","kind":"series","date":"2026-07-07","min":250,"eps":10,"note":"A fresh start by Science SARU, closer to the manga.","tmdb":"tv/255358/1"}]}
+]}

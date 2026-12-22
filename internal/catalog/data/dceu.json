@@ -1,0 +1,25 @@
+{"id":"dceu","name":"DC Extended Universe","short":"DCEU","code":"DX","color":"#4a5fa5","genre":"Superheroes","art":"justice-league","goal":"","rank":4,
+"blurb":"Man of Steel to Aquaman and the Lost Kingdom. Finished, so there's nothing to wait for.",
+"tip":"Zack Snyder's Justice League replaces the 2017 cut. Watch one or the other.",
+"eras":[
+{"name":"Before Superman","titles":[
+{"id":"wonder-woman","title":"Wonder Woman","date":"2017-06-02","min":141,"set":"1918","note":"Stands alone.","tmdb":"movie/297762"},
+{"id":"wonder-woman-1984","title":"Wonder Woman 1984","date":"2020-12-25","min":151,"set":"1984","needs":["wonder-woman"],"tmdb":"movie/464052","recap":"Steve Trevor died in 1918 saving thousands of people."}]},
+{"name":"The Justice League","titles":[
+{"id":"man-of-steel","title":"Man of Steel","date":"2013-06-14","min":143,"set":"2013","note":"Where the DCEU starts.","tmdb":"movie/49521"},
+{"id":"batman-v-superman","title":"Batman v Superman: Dawn of Justice","date":"2016-03-25","min":151,"needs":["man-of-steel"],"note":"The longer Ultimate Edition is easier to follow.","tmdb":"movie/209112","recap":"Superman and Zod's fight flattened much of Metropolis."},
+{"id":"suicide-squad","title":"Suicide Squad","date":"2016-08-05","min":123,"helps":["batman-v-superman"],"note":"Introduces Harley Quinn and Amanda Waller.","tmdb":"movie/297761"},
+{"id":"justice-league","title":"Justice League (2017 cut)","date":"2017-11-17","min":120,"needs":["batman-v-superman"],"helps":["wonder-woman"],"note":"The theatrical version. Skip it if you're watching Snyder's.","tmdb":"movie/141052","recap":"Superman died stopping Doomsday, and Bruce wants to find others like Diana."},
+{"id":"zack-snyders-justice-league","title":"Zack Snyder's Justice League","date":"2021-03-18","min":242,"needs":["batman-v-superman"],"helps":["wonder-woman"],"note":"Four hours, and the fuller version of the same story.","tmdb":"movie/791373","recap":"Superman died stopping Doomsday, and Bruce wants to find others like Diana."}]},
+{"name":"After the League","titles":[
+{"id":"aquaman","title":"Aquaman","date":"2018-12-21","min":143,"helps":["justice-league"],"tmdb":"movie/297802"},
+{"id":"shazam","title":"Shazam!","date":"2019-04-05","min":132,"note":"Light and mostly separate.","tmdb":"movie/287947"},
+{"id":"birds-of-prey","title":"Birds of Prey","date":"2020-02-07","min":109,"helps":["suicide-squad"],"note":"Harley Quinn on her own.","tmdb":"movie/495764"},
+{"id":"the-suicide-squad","title":"The Suicide Squad","date":"2021-08-06","min":132,"helps":["suicide-squad"],"note":"James Gunn's take. Introduces Peacemaker.","tmdb":"movie/436969"},
+{"id":"peacemaker-s1","title":"Peacemaker, season 1","kind":"series","date":"2022-01-13","min":330,"eps":8,"needs":["the-suicide-squad"],"note":"Mostly carries over into the new DCU.","tmdb":"tv/110492/1","recap":"Peacemaker killed Rick Flag on Amanda Waller's orders and survived being shot."},
+{"id":"black-adam","title":"Black Adam","date":"2022-10-21","min":125,"tmdb":"movie/436270"},
+{"id":"shazam-fury-of-the-gods","title":"Shazam! Fury of the Gods","date":"2023-03-17","min":130,"needs":["shazam"],"tmdb":"movie/594767","recap":"Billy shared his powers with his foster siblings and broke the wizard's staff."},
+{"id":"the-flash","title":"The Flash","date":"2023-06-16","min":144,"needs":["man-of-steel"],"helps":["justice-league"],"note":"Revisits the events of Man of Steel.","tmdb":"movie/298618","recap":"Barry's mother was murdered when he was a child, and his father was blamed. General Zod attacked Earth in Man of Steel."},
+{"id":"blue-beetle","title":"Blue Beetle","date":"2023-08-18","min":127,"note":"Stands alone.","tmdb":"movie/565770"},
+{"id":"aquaman-and-the-lost-kingdom","title":"Aquaman and the Lost Kingdom","date":"2023-12-22","min":124,"needs":["aquaman"],"note":"The last DCEU film.","tmdb":"movie/572802","recap":"Arthur is king of Atlantis. His half-brother Orm is in prison, and Black Manta wants revenge."}]}
+]}

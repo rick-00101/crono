@@ -1,0 +1,11 @@
+{"id":"siege-of-mandalore","franchise":"star-wars","name":"Siege of Mandalore + Episode III","blurb":"The last four Clone Wars episodes happen during Revenge of the Sith. Watch them together.","tip":"Pause points were worked out by fans for the Disney+ version. Another popular version plays the film to the end before the last episode.",
+"steps":[
+{"t":"the-clone-wars","k":"s7e9","at":"S7 E9","n":"Old Friends Not Forgotten"},
+{"t":"revenge-of-the-sith","k":"1","at":"Start to 0:50:19","n":"Revenge of the Sith"},
+{"t":"the-clone-wars","k":"s7e10","at":"S7 E10","n":"The Phantom Apprentice"},
+{"t":"revenge-of-the-sith","k":"2","at":"0:50:19 to 1:25:14","n":"Revenge of the Sith"},
+{"t":"the-clone-wars","k":"s7e11","at":"S7 E11","n":"Shattered"},
+{"t":"revenge-of-the-sith","k":"3","at":"1:25:14 to 2:08:56","n":"Revenge of the Sith"},
+{"t":"the-clone-wars","k":"s7e12","at":"S7 E12","n":"Victory and Death"},
+{"t":"revenge-of-the-sith","k":"4","at":"2:08:56 to the end","n":"Revenge of the Sith"}
+]}

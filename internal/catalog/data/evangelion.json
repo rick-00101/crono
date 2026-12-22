@@ -1,0 +1,12 @@
+{"id":"evangelion","name":"Evangelion","short":"Evangelion","code":"EV","color":"#8a50c2","genre":"Anime","art":"evangelion-3-0-1-0","goal":"evangelion-3-0-1-0","rank":25,"blurb":"A series, a film that ends it, then four films that start over.","tip":"Start with the series, then The End of Evangelion. The four Rebuild films begin like a remake, then become something else, and mean more if you know the original.","tv":true,"first":["neon-genesis-evangelion","the-end-of-evangelion","evangelion-1-0","evangelion-2-0","evangelion-3-0","evangelion-3-0-1-0"],
+"eras":[
+{"name":"Neon Genesis","titles":[
+{"id":"neon-genesis-evangelion","title":"Neon Genesis Evangelion","kind":"series","date":"1995-10-04","min":615,"eps":26,"note":"Start here.","tmdb":"tv/890/1"},
+{"id":"evangelion-death-and-rebirth","title":"Evangelion: Death and Rebirth","date":"1997-03-15","min":101,"needs":["neon-genesis-evangelion"],"note":"A recap, plus an early version of the next film. Safe to skip.","tmdb":"movie/21832"},
+{"id":"the-end-of-evangelion","title":"The End of Evangelion","date":"1997-07-19","min":87,"needs":["neon-genesis-evangelion"],"note":"The other ending. Watch it after episode 26.","tmdb":"movie/18491","recap":"The last two episodes happen inside the characters' heads. This shows what happens outside."}]},
+{"name":"Rebuild","titles":[
+{"id":"evangelion-1-0","title":"Evangelion: 1.0 You Are (Not) Alone","date":"2007-09-01","min":98,"helps":["neon-genesis-evangelion"],"note":"Retells the first six episodes.","tmdb":"movie/15137"},
+{"id":"evangelion-2-0","title":"Evangelion: 2.0 You Can (Not) Advance","date":"2009-06-27","min":108,"needs":["evangelion-1-0"],"note":"Where it starts to change.","tmdb":"movie/22843"},
+{"id":"evangelion-3-0","title":"Evangelion: 3.0 You Can (Not) Redo","date":"2012-11-17","min":96,"needs":["evangelion-2-0"],"tmdb":"movie/75629","recap":"Shinji tried to save Rei, and it set off something like a Third Impact."},
+{"id":"evangelion-3-0-1-0","title":"Evangelion: 3.0+1.0 Thrice Upon a Time","date":"2021-03-08","min":155,"needs":["evangelion-3-0"],"helps":["neon-genesis-evangelion","the-end-of-evangelion"],"note":"The end of all of it.","tmdb":"movie/283566","recap":"Fourteen years have passed. Kaworu is dead, and Shinji has stopped speaking."}]}
+]}

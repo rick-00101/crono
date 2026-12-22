@@ -1,0 +1,10 @@
+{"id":"dune","name":"Dune","short":"Dune","code":"D","color":"#a3541a","genre":"Sci-fi","art":"dune-part-two","goal":"dune-part-three","rank":9,
+"blurb":"Denis Villeneuve's trilogy, plus the prequel series.",
+"eras":[
+{"name":"The Sisterhood","titles":[
+{"id":"dune-prophecy","title":"Dune: Prophecy, season 1","kind":"series","date":"2024-11-17","min":400,"eps":6,"set":"10,000 years before Paul","note":"Optional for the films.","tmdb":"tv/90228/1"}]},
+{"name":"Paul Atreides","titles":[
+{"id":"dune-part-one","title":"Dune: Part One","date":"2021-10-22","min":155,"tmdb":"movie/438631"},
+{"id":"dune-part-two","title":"Dune: Part Two","date":"2024-03-01","min":165,"needs":["dune-part-one"],"tmdb":"movie/693134","recap":"House Atreides was wiped out by the Harkonnens and the Emperor. Paul and his mother found the Fremen."},
+{"id":"dune-part-three","title":"Dune: Part Three","date":"2026-12-18","min":150,"set":"Years after Part Two","needs":["dune-part-two"],"note":"Based on Dune Messiah.","tmdb":"movie/1170608","recap":"Paul took the throne and agreed to marry Princess Irulan. Chani left, and a holy war began."}]}
+]}

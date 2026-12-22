@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>{{template "head" .}}
+<title>{{.G.Name}} · Crono</title>
+<meta name="description" content="{{.G.Blurb}}">
+</head>
+<body>
+{{template "bar" .}}
+<div class="shell">
+{{template "library" .}}
+<main class="tint l-{{.F.ID}}">
+<div class="hero">{{template "art" .Art}}<h1 class="cover">{{.G.Name}}</h1><div>
+<p>{{.G.Blurb}}</p>
+<div class="sum"><p class="big" id="big" role="status">{{len .G.Steps}} steps</p></div>
+<div id="tools" hidden>
+<button type="button" id="jump">Go to next up</button>
+<label class="check"><input type="checkbox" id="hide" autocomplete="off"> Hide what I've watched</label>
+</div>
+<p><a href="/{{.F.ID}}">All of {{.F.Name}}</a></p>
+</div></div>
+{{if .G.Tip}}<p class="tip">{{.G.Tip}}</p>{{end}}
+<ol class="list" id="road">
+{{range .G.Steps}}{{if .Heading}}<li class="era"><h2>{{.Heading}}</h2></li>
+{{end}}<li class="step" data-k="{{.Key}}"><label><input type="checkbox" autocomplete="off"><span class="dot"></span><b>{{.At}}</b> {{.Name}}</label>{{if .Cross}}<i>Crossover: {{.Cross}}</i>{{end}}</li>
+{{end}}</ol>
+<footer>Your progress stays in this browser and carries over to the {{.F.Name}} page.</footer>
+</main>
+</div>
+<p class="toast float" id="toast" role="status" hidden><span></span> <button type="button"></button></p>
+<script type="application/json" id="data">{{.Data}}</script>
+<script>{{.JS}}</script>
+</body>
+</html>

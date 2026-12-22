@@ -1,0 +1,15 @@
+{"id":"jurassic","name":"Jurassic Park & World","short":"Jurassic","code":"J","color":"#4f7a1f","genre":"Sci-fi","art":"jurassic-world","goal":"jurassic-world-rebirth","rank":11,
+"blurb":"Seven films, two animated series, one recurring mistake.",
+"eras":[
+{"name":"Jurassic Park","titles":[
+{"id":"jurassic-park","title":"Jurassic Park","date":"1993-06-11","min":127,"set":"1993","tmdb":"movie/329"},
+{"id":"the-lost-world","title":"The Lost World: Jurassic Park","date":"1997-05-23","min":129,"set":"1997","needs":["jurassic-park"],"tmdb":"movie/330","recap":"The park was abandoned. The dinosaurs were bred on a second island."},
+{"id":"jurassic-park-iii","title":"Jurassic Park III","date":"2001-07-18","min":92,"set":"2001","needs":["jurassic-park"],"tmdb":"movie/331","recap":"Alan Grant survived the original park and wants nothing more to do with it."}]},
+{"name":"Jurassic World","titles":[
+{"id":"jurassic-world","title":"Jurassic World","date":"2015-06-12","min":124,"set":"2015","helps":["jurassic-park"],"tmdb":"movie/135397"},
+{"id":"camp-cretaceous","title":"Camp Cretaceous","kind":"series","date":"2020-09-18","min":1150,"eps":50,"set":"From 2015","helps":["jurassic-world"],"note":"Animated. Starts alongside Jurassic World.","tmdb":"tv/93741"},
+{"id":"fallen-kingdom","title":"Jurassic World: Fallen Kingdom","date":"2018-06-22","min":128,"set":"2018","needs":["jurassic-world"],"tmdb":"movie/351286","recap":"The park was destroyed by the Indominus rex. Owen's raptor, Blue, was left on the island."},
+{"id":"chaos-theory","title":"Chaos Theory","kind":"series","date":"2024-05-24","min":900,"eps":39,"needs":["camp-cretaceous","fallen-kingdom"],"note":"Animated sequel to Camp Cretaceous.","tmdb":"tv/237512","recap":"The six campers got off the island. Dinosaurs now live among people."},
+{"id":"jurassic-world-dominion","title":"Jurassic World Dominion","date":"2022-06-10","min":147,"set":"2022","needs":["fallen-kingdom","jurassic-park"],"tmdb":"movie/507086","recap":"Dinosaurs were set loose on the mainland. Maisie is a clone, and Owen and Claire are raising her."},
+{"id":"jurassic-world-rebirth","title":"Jurassic World Rebirth","date":"2025-07-02","min":134,"set":"Five years after Dominion","helps":["jurassic-park","jurassic-world-dominion"],"note":"New cast, new island. Easy to jump into.","tmdb":"movie/1234821"}]}
+]}

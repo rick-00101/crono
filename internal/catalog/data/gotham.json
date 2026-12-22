@@ -1,0 +1,16 @@
+{"id":"gotham","name":"Batman & Joker standalones","short":"Gotham","code":"G","color":"#666a73","genre":"Superheroes","art":"the-batman","goal":"","rank":5,
+"blurb":"Three separate Gothams: Nolan's trilogy, Matt Reeves's Batman and the Joker films.",
+"tip":"The three groups don't connect. Pick whichever one you like.",
+"eras":[
+{"name":"The Dark Knight trilogy","titles":[
+{"id":"batman-begins","title":"Batman Begins","date":"2005-06-15","min":140,"tmdb":"movie/272"},
+{"id":"the-dark-knight","title":"The Dark Knight","date":"2008-07-18","min":152,"needs":["batman-begins"],"tmdb":"movie/155","recap":"Bruce stopped Ra's al Ghul. A new criminal is leaving joker cards behind."},
+{"id":"the-dark-knight-rises","title":"The Dark Knight Rises","date":"2012-07-20","min":164,"needs":["the-dark-knight"],"tmdb":"movie/49026","recap":"Batman took the blame for Harvey Dent's crimes and has been in hiding since."}]},
+{"name":"The Batman","titles":[
+{"id":"the-batman","title":"The Batman","date":"2022-03-04","min":176,"note":"Batman's second year. A fresh start.","tmdb":"movie/414906"},
+{"id":"the-penguin","title":"The Penguin","kind":"series","date":"2024-09-19","min":460,"eps":8,"needs":["the-batman"],"note":"Starts a week after the film.","tmdb":"tv/194764","recap":"Crime boss Carmine Falcone is dead, and the Riddler flooded much of Gotham."},
+{"id":"the-batman-part-ii","title":"The Batman: Part II","date":"2028-02-18","needs":["the-batman"],"helps":["the-penguin"],"tmdb":"movie/806704","recap":"The Riddler flooded Gotham. In Arkham, he met another inmate who laughs a lot."}]},
+{"name":"Joker","titles":[
+{"id":"joker","title":"Joker","date":"2019-10-04","min":122,"tmdb":"movie/475557"},
+{"id":"joker-folie-a-deux","title":"Joker: Folie à Deux","date":"2024-10-04","min":138,"needs":["joker"],"tmdb":"movie/889737","recap":"Arthur Fleck killed a talk show host live on air and set off riots."}]}
+]}
