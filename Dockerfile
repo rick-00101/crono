@@ -7,5 +7,5 @@ FROM scratch
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=build /crono /crono
 USER 65534
-EXPOSE 8080
+EXPOSE 8081
 ENTRYPOINT ["/crono"]
