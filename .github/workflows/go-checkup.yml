@@ -16,5 +16,5 @@ jobs:
               with:
                 go-version-file: go.mod
             - run:  go test ./...    
-            - run: go vet
+            - run: go vet ./...
             - run: go build -o bin/crono ./cmd/crono
