@@ -1,0 +1,20 @@
+name: go-checkup
+on:
+    push:
+        branches: [main]
+    pull_request: 
+        branches: [main]
+permissions:
+    contents: read
+
+jobs:
+    validate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-go@v5
+              with:
+                go-version-file: go.mod
+            - run:  go test ./...    
+            - run: go vet
+       
