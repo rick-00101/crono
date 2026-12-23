@@ -10,12 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{$.Share}}">
 <meta property="og:description" content="{{.}}">
+<meta name="twitter:site" content="@cashMoneyRs1ck">
+<meta name="twitter:creator" content="@cashMoneyRs1ck">
 {{with $.Site}}<link rel="canonical" href="{{.}}{{$.Path}}">
 <meta property="og:image" content="{{.}}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Crono: what to watch, in what order">
 <meta name="twitter:card" content="summary_large_image">{{end}}{{end}}{{end}}
+{{define "by"}}Made by <a href="https://x.com/cashMoneyRs1ck" rel="me noopener">@cashMoneyRs1ck</a> on X.{{end}}
 {{define "credit"}}Posters come from TMDB and streaming data from JustWatch. This product uses the TMDB API but is not endorsed or certified by <a href="https://www.themoviedb.org/">TMDB</a>.
 <a class="tmdb" href="https://www.themoviedb.org/"><img src="/tmdb.svg" alt="TMDB" height="14" loading="lazy" decoding="async"></a>{{end}}
 {{define "bar"}}<header class="bar">

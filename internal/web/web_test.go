@@ -241,6 +241,12 @@ func TestSharing(t *testing.T) {
 			}
 		}
 	}
+	for _, p := range []string{"/", "/mcu", "/star-wars/clone-wars", "/title/loki-s1"} {
+		b := get(h, p).Body.String()
+		if !strings.Contains(b, `href="https://x.com/cashMoneyRs1ck"`) || !strings.Contains(b, `twitter:site" content="@cashMoneyRs1ck"`) {
+			t.Errorf("%s: missing the X account", p)
+		}
+	}
 	if b := get(h, "/nope").Body.String(); strings.Contains(b, "og:") || strings.Contains(b, "canonical") {
 		t.Error("the 404 page shouldn't have a preview")
 	}

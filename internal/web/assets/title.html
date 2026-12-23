@@ -24,7 +24,7 @@
 <body>{{template "bar" .}}
 <div class="shell">{{template "library" .}}
 <main><div class="alone">{{template "title-part" .}}</div>
-<footer>Your progress stays in this browser.{{if .Media}} {{template "credit"}}{{end}}</footer></main>
+<footer>Your progress stays in this browser. {{template "by"}}{{if .Media}} {{template "credit"}}{{end}}</footer></main>
 </div>
 <script>{{.JS}}</script>
 </body>
