@@ -20,10 +20,7 @@
 {{end}}</ol>{{if $many}}</details>{{end}}{{end}}
 </article>{{end}}<!doctype html>
 <html lang="en">
-<head>{{template "head" .}}
-<title>{{.T.Name}} · Crono</title>
-<meta name="description" content="{{if .T.Note}}{{.T.Note}}{{else}}{{.T.Name}}, part of {{.F.Name}}.{{end}}">
-</head>
+<head>{{template "head" .}}</head>
 <body>{{template "bar" .}}
 <div class="shell">{{template "library" .}}
 <main><div class="alone">{{template "title-part" .}}</div>

@@ -4,11 +4,14 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"time"
 
@@ -25,6 +28,12 @@ func main() {
 	site, err := web.New(cat, time.Now)
 	if err != nil {
 		log.Fatal("web: ", err)
+	}
+	if site.URL, err = siteURL(); err != nil {
+		log.Fatal(err)
+	}
+	if site.URL == "" {
+		log.Print("web: SITE_URL isn't set, so link previews have no image and there's no sitemap")
 	}
 	addr := os.Getenv("ADDR")
 	if addr == "" {
@@ -55,6 +64,22 @@ func main() {
 		log.Fatal(err)
 	}
 	<-done
+}
+
+// siteURL is the public address from SITE_URL, or the one Render provides.
+func siteURL() (string, error) {
+	raw := os.Getenv("SITE_URL")
+	if raw == "" {
+		raw = os.Getenv("RENDER_EXTERNAL_URL")
+	}
+	if raw == "" {
+		return "", nil
+	}
+	u, err := url.Parse(raw)
+	if err != nil || u.Scheme != "https" && u.Scheme != "http" || u.Host == "" || strings.Trim(u.Path, "/") != "" {
+		return "", fmt.Errorf("SITE_URL should look like https://example.com, not %q", raw)
+	}
+	return u.Scheme + "://" + u.Host, nil
 }
 
 // syncMedia keeps posters and streaming data fresh. It shows the copy saved by

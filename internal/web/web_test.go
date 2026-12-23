@@ -3,6 +3,7 @@ package web
 import (
 	"compress/gzip"
 	"encoding/json"
+	"encoding/xml"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -202,5 +203,68 @@ func TestAPI(t *testing.T) {
 	}
 	if last := r.Titles[len(r.Titles)-1]; last.ID != "avengers-doomsday" {
 		t.Errorf("route ends at %s", last.ID)
+	}
+}
+
+func TestSharing(t *testing.T) {
+	c, _ := catalog.Load()
+	s, err := New(c, func() time.Time { return dec22 })
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := s.Handler()
+	if b := get(h, "/mcu").Body.String(); !strings.Contains(b, `property="og:title"`) || strings.Contains(b, "og:image") || strings.Contains(b, "canonical") {
+		t.Error("without an address, previews should have text but no absolute links")
+	}
+	if w := get(h, "/sitemap.xml"); w.Code != 404 {
+		t.Errorf("sitemap without an address: %d", w.Code)
+	}
+	if b := get(h, "/robots.txt").Body.String(); strings.Contains(b, "Sitemap") {
+		t.Error("robots.txt points to a sitemap that isn't there")
+	}
+
+	s, _ = New(c, func() time.Time { return dec22 })
+	s.URL = "https://example.com"
+	h = s.Handler()
+	for p, wants := range map[string][]string{
+		"/":    {`<link rel="canonical" href="https://example.com/">`, `content="https://example.com/og.png"`, "summary_large_image"},
+		"/mcu": {`<link rel="canonical" href="https://example.com/mcu">`, `og:title" content="Marvel Cinematic Universe watch order · Crono"`},
+		"/mcu?upto=avengers-endgame&goal=avengers-doomsday": {`<link rel="canonical" href="https://example.com/mcu">`, `og:title" content="What to watch before Avengers: Doomsday"`},
+		"/star-wars/clone-wars":                             {`href="https://example.com/star-wars/clone-wars"`},
+		"/title/loki-s1":                                    {`href="https://example.com/title/loki-s1"`, "<title>Loki, season 1 · Crono</title>"},
+		"/robots.txt":                                       {"Sitemap: https://example.com/sitemap.xml"},
+	} {
+		b := get(h, p).Body.String()
+		for _, want := range wants {
+			if !strings.Contains(b, want) {
+				t.Errorf("%s: missing %s", p, want)
+			}
+		}
+	}
+	if b := get(h, "/nope").Body.String(); strings.Contains(b, "og:") || strings.Contains(b, "canonical") {
+		t.Error("the 404 page shouldn't have a preview")
+	}
+	if w := get(h, "/og.png"); w.Header().Get("Content-Type") != "image/png" || http.DetectContentType(w.Body.Bytes()) != "image/png" {
+		t.Error("og.png isn't a PNG")
+	}
+
+	var m struct {
+		URL []struct {
+			Loc string `xml:"loc"`
+		} `xml:"url"`
+	}
+	if err := xml.Unmarshal(get(h, "/sitemap.xml").Body.Bytes(), &m); err != nil {
+		t.Fatal(err)
+	}
+	if len(m.URL) < 100 {
+		t.Errorf("sitemap has only %d pages", len(m.URL))
+	}
+	seen := map[string]bool{}
+	for _, u := range m.URL {
+		p, ok := strings.CutPrefix(u.Loc, s.URL)
+		if w := get(h, p); !ok || seen[p] || w.Code != 200 {
+			t.Errorf("sitemap: %s is repeated or broken (%d)", u.Loc, w.Code)
+		}
+		seen[p] = true
 	}
 }
