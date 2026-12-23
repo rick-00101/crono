@@ -1,9 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>{{template "head" .}}
-<title>{{.F.Name}} watch order · Crono</title>
-<meta name="description" content="{{.F.Name}} in story or release order. Tick off what you've seen and get a route to what's left.">
-</head>
+<head>{{template "head" .}}</head>
 <body>
 {{template "bar" .}}
 <div class="shell">
@@ -69,7 +66,7 @@
 {{end}}</div>
 <button type="button" id="share" hidden>Copy link to this route</button>
 </form>
-<footer>Your progress stays in this browser. Show lengths are estimates; dates are US releases, or Japanese ones for anime.{{if .Media}} {{template "credit"}}{{end}}</footer>
+<footer>Your progress stays in this browser. Show lengths are estimates; dates are US releases, or Japanese ones for anime. {{template "by"}}{{if .Media}} {{template "credit"}}{{end}}</footer>
 </main>
 </div>
 <script type="application/json" id="data">{{.Data}}</script>

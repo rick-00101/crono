@@ -1,9 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>{{template "head" .}}
-<title>Crono: what to watch, in what order</title>
-<meta name="description" content="Watch orders for Marvel, Star Wars, DC and more. Tick off what you've seen and get a route to the film you want to catch up on.">
-</head>
+<head>{{template "head" .}}</head>
 <body>
 {{template "bar" .}}
 <div class="shell">
@@ -24,7 +21,7 @@
 {{range .Cards}}<li class="tile" data-id="{{.T.ID}}"{{if .Soon}} data-soon{{end}}><a href="/title/{{.T.ID}}">{{template "pic" .}}<span class="t">{{.T.Name}}</span></a><p class="on"></p><p class="meta">{{.Meta}}</p></li>
 {{end}}</ul></section>
 {{end}}
-<footer>Your progress stays in this browser. No account, no tracking.{{if .Media}} {{template "credit"}}{{end}}</footer>
+<footer>Your progress stays in this browser. No account, no tracking. {{template "by"}}{{if .Media}} {{template "credit"}}{{end}}</footer>
 </main>
 </div>
 <script>{{.JS}}</script>

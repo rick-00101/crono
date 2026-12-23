@@ -25,10 +25,14 @@ later starts have it right away. In Docker, set `MEDIA_FILE` to a path on a volu
 Without a key, titles get a plain tile and the streaming section is hidden.
 
 TMDB is free for non-commercial use only. If the site makes money, including from
-ads, you need a written agreement with them. Their rules also ask for their logo in
-the credits; the site has the required text but not the logo yet.
+ads, you need a written agreement with them. Their rules also ask for credit
+with their logo, which is in the footer.
 
 ## Settings
+
+Set `SITE_URL` to the public address, like `https://example.com`. Link previews on X,
+Reddit and the like need it for their image, and `/sitemap.xml` only exists with it. On
+Render it's picked up automatically; set it anyway if you use your own domain.
 
 Set `PORT` or `ADDR` to change where it listens. The binary contains everything
 else: no database and no dependencies outside Go's standard library.

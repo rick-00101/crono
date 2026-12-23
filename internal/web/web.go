@@ -32,6 +32,11 @@ import (
 var assets embed.FS
 
 type Server struct {
+	// URL is the site's public address, like https://example.com, with no slash
+	// at the end. Link previews need it for their image, and so does the sitemap.
+	// Without it both are left out. Set it before serving.
+	URL string
+
 	cat     *catalog.Catalog
 	now     func() time.Time
 	tpl     *template.Template
@@ -118,12 +123,11 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/plan/{franchise}", s.api)
 	mux.HandleFunc("GET /title/{id}", s.title)
 	mux.HandleFunc("GET /api/where", s.where)
-	mux.HandleFunc("GET /favicon.svg", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "image/svg+xml")
-		w.Header().Set("Cache-Control", "public, max-age=604800")
-		b, _ := assets.ReadFile("assets/favicon.svg")
-		w.Write(b)
-	})
+	mux.HandleFunc("GET /favicon.svg", file("favicon.svg", "image/svg+xml"))
+	mux.HandleFunc("GET /tmdb.svg", file("tmdb.svg", "image/svg+xml"))
+	mux.HandleFunc("GET /og.png", file("og.png", "image/png"))
+	mux.HandleFunc("GET /robots.txt", s.robots)
+	mux.HandleFunc("GET /sitemap.xml", s.sitemap)
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { fmt.Fprintln(w, "ok") })
 	mux.HandleFunc("GET /", s.notFound)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -133,6 +137,56 @@ func (s *Server) Handler() http.Handler {
 		h.Set("Referrer-Policy", "same-origin")
 		mux.ServeHTTP(w, r)
 	})
+}
+
+func file(name, contentType string) http.HandlerFunc {
+	b, err := assets.ReadFile("assets/" + name)
+	if err != nil {
+		panic(err) // embedded at build time
+	}
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", contentType)
+		w.Header().Set("Cache-Control", "public, max-age=604800")
+		w.Write(b)
+	}
+}
+
+// robots lets crawlers in everywhere but the API.
+func (s *Server) robots(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+	fmt.Fprint(w, "User-agent: *\nDisallow: /api/\n")
+	if s.URL != "" {
+		fmt.Fprintf(w, "\nSitemap: %s/sitemap.xml\n", s.URL)
+	}
+}
+
+// sitemap lists every page. Its addresses must be absolute, so there's none
+// until the site knows its own.
+func (s *Server) sitemap(w http.ResponseWriter, r *http.Request) {
+	if s.URL == "" {
+		s.notFound(w, r)
+		return
+	}
+	paths := []string{"/"}
+	for _, f := range s.cat.Franchises {
+		paths = append(paths, "/"+f.ID)
+		for _, g := range f.Guides {
+			paths = append(paths, "/"+f.ID+"/"+g.ID)
+		}
+		for _, t := range f.Titles {
+			if !t.Guest {
+				paths = append(paths, "/title/"+t.ID)
+			}
+		}
+	}
+	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
+	fmt.Fprint(w, `<?xml version="1.0" encoding="UTF-8"?>`+"\n"+`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`+"\n")
+	for _, p := range paths {
+		fmt.Fprint(w, "<url><loc>")
+		template.HTMLEscape(w, []byte(s.URL+p))
+		fmt.Fprint(w, "</loc></url>\n")
+	}
+	fmt.Fprint(w, "</urlset>\n")
 }
 
 func (s *Server) today() string { return s.now().UTC().Format(time.DateOnly) }
@@ -198,7 +252,7 @@ func (s *Server) lines() []line {
 }
 
 func (s *Server) home(w http.ResponseWriter, r *http.Request) {
-	s.serve(w, r, "/", 200, func() (string, any) {
+	s.serve(w, r, "/", 200, func() (string, map[string]any) {
 		// The gap that prompted this site: saw Endgame, now Doomsday is out.
 		mcu := s.cat.ByID["mcu"]
 		_, gap := rows(mcu, options{
@@ -206,6 +260,8 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 			Seen:    plan.UpTo(mcu, "avengers-endgame"),
 		}, s.today())
 		return "home.html", map[string]any{
+			"Title": "Crono: what to watch, in what order",
+			"Desc":  "Watch orders for Marvel, Star Wars, DC and more. Tick off what you've seen and get a route to the film you want to catch up on.",
 			"Lines": s.lines(), "Genres": s.genres(), "Gap": gap.Todo - 1, "Media": len(s.media.Load().Library) > 0,
 			"Countries": s.media.Load().countries, "CSS": s.css, "JS": s.homeJS,
 		}
@@ -250,7 +306,7 @@ func (s *Server) franchise(w http.ResponseWriter, r *http.Request) {
 		s.notFound(w, r)
 		return
 	}
-	render := func() (string, any) {
+	render := func() (string, map[string]any) {
 		o := parseOptions(f, r.URL.Query())
 		list, sum := rows(f, o, s.today())
 		lib := s.media.Load()
@@ -272,7 +328,14 @@ func (s *Server) franchise(w http.ResponseWriter, r *http.Request) {
 		if o.UpTo != "" {
 			upTo = f.Titles[f.Index[o.UpTo]].Name
 		}
+		// A shared route is previewed as what it's for, not as the whole franchise.
+		share := ""
+		if o.Shared && goal != "" {
+			share = "What to watch before " + goal
+		}
 		return "franchise.html", map[string]any{
+			"Title": f.Name + " watch order · Crono", "Share": share,
+			"Desc":   f.Name + " in story or release order. Tick off what you've seen and get a route to what's left.",
 			"Genres": s.genres(), "F": f, "O": o, "Rows": list, "Art": lib.Library[f.Art].Backdrop, "Sum": sum, "Time": duration(sum.Minutes),
 			"GoalName": goal, "UpToName": upTo, "Hours": depthHours(f, o, s.today()),
 			"Media": len(lib.Library) > 0, "Countries": lib.countries,
@@ -294,14 +357,14 @@ func (s *Server) guide(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	g := f.Guide(r.PathValue("guide"))
-	s.serve(w, r, "/"+f.ID+"/"+g.ID, 200, func() (string, any) {
+	s.serve(w, r, "/"+f.ID+"/"+g.ID, 200, func() (string, map[string]any) {
 		parts, used := f.Parts(), map[string][]string{}
 		for _, st := range g.Steps {
 			if st.Part != "" {
 				used[st.Title] = parts[st.Title]
 			}
 		}
-		return "guide.html", map[string]any{"Genres": s.genres(), "F": f, "G": g, "Art": s.media.Load().Library[f.Art].Backdrop, "Data": used, "CSS": s.css, "JS": s.guideJS}
+		return "guide.html", map[string]any{"Title": g.Name + " · Crono", "Desc": g.Blurb, "Genres": s.genres(), "F": f, "G": g, "Art": s.media.Load().Library[f.Art].Backdrop, "Data": used, "CSS": s.css, "JS": s.guideJS}
 	})
 }
 
@@ -363,7 +426,7 @@ func (s *Server) title(w http.ResponseWriter, r *http.Request) {
 	if r.URL.RawQuery != "" {
 		key = ""
 	}
-	s.serve(w, r, key, 200, func() (string, any) {
+	s.serve(w, r, key, 200, func() (string, map[string]any) {
 		t, lib := f.Titles[f.Index[id]], s.media.Load()
 		info, parts := lib.Library[id], s.parts(f, t)
 		known := map[string]bool{}
@@ -403,7 +466,12 @@ func (s *Server) title(w http.ResponseWriter, r *http.Request) {
 		if c := q.Get("country"); slices.Contains(lib.countries, c) {
 			offers, country = info.Watch[c], c
 		}
+		desc := t.Note
+		if desc == "" {
+			desc = t.Name + ", part of " + f.Name + "."
+		}
 		return name, map[string]any{
+			"Title": t.Name + " · Crono", "Desc": desc,
 			"Genres": s.genres(), "F": f, "T": t, "Info": info, "Meta": meta(t, s.today()), "Soon": t.Date > s.today(),
 			"Parts": strings.Join(parts, " "), "Seasons": seasons, "Needs": needs, "Siblings": siblings,
 			"Spoils": t.Kind == "series" && utf8.RuneCountInString(info.Overview) > maxBlurb,
@@ -461,8 +529,8 @@ func (s *Server) where(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) notFound(w http.ResponseWriter, r *http.Request) {
-	s.serve(w, r, "404", http.StatusNotFound, func() (string, any) {
-		return "404.html", map[string]any{"Genres": s.genres(), "CSS": s.css}
+	s.serve(w, r, "404", http.StatusNotFound, func() (string, map[string]any) {
+		return "404.html", map[string]any{"Title": "Page not found · Crono", "Genres": s.genres(), "CSS": s.css}
 	})
 }
 
@@ -497,13 +565,17 @@ func (s *Server) api(w http.ResponseWriter, r *http.Request) {
 }
 
 // serve renders a page, or reuses today's copy when key is set.
-func (s *Server) serve(w http.ResponseWriter, r *http.Request, key string, status int, render func() (string, any)) {
+func (s *Server) serve(w http.ResponseWriter, r *http.Request, key string, status int, render func() (string, map[string]any)) {
 	stamp := fmt.Sprint(s.today(), " ", s.media.Load().version)
 	s.mu.Lock()
 	p := s.cache[key]
 	s.mu.Unlock()
 	if key == "" || p == nil || p.stamp != stamp {
 		name, data := render()
+		data["Site"], data["Path"] = s.URL, r.URL.Path
+		if share, _ := data["Share"].(string); share == "" {
+			data["Share"] = data["Title"]
+		}
 		var raw bytes.Buffer
 		if err := s.tpl.ExecuteTemplate(&raw, name, data); err != nil {
 			log.Printf("render %s: %v", name, err)
