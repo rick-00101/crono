@@ -12,9 +12,9 @@ jobs:
 
             - run: docker build -t crono-v1 .
 
-            - run: docker run -it -d -p 8081:8081 --name crono crono-v1
+            - run: docker run -it -d -p 8081:8080 --name crono crono-v1
 
-            - run: curl http://localhost:8081/healthz
-
+            - run: curl --fail -retry 10 --retry-delay 1 --retry-all-errors http://localhost:8081/healthz
+    
 
 
